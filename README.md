@@ -28,6 +28,8 @@ Each experiment is a short video in the **Dayo Tries** series. Every number show
 
 | # | Experiment | What it shows | Key result |
 |---|-----------|---------------|------------|
+| 15 | [**Why databases need indexes**](15-database-indexes) | System design: database indexes, query plans, read/write trade-offs | One line of SQL: **161×** faster reads… **6.5×** slower writes |
+| 14 | [**I built a cache. My app got 240,000× faster… kind of**](14-caching) | System design: LRU caching, hit rates, Zipf traffic, stale data | Cache hit **240,000×** faster, whole app only **3.3×**, plus a cache that lied about ratings |
 | 13 | [**Why bank apps crash on salary day**](13-salary-day-servers) | System design: queueing theory, load balancing, tail latency | 99% busy = **60× slower**; smart load balancing = **5× faster** on the same servers |
 | 12 | [**Evolving danfo drivers with natural selection**](12-danfo-evolution) | Genetic algorithms, neuroevolution, emergent behaviour | 51 m → **284 m** per trip; they evolved to drive slow **99.8%** of the time |
 | 11 | [**An AI that reads your rock-paper-scissors habits**](11-rock-paper-scissors-ai) | Markov models, sequence prediction, why randomness is unbeatable | Beat human-like players **57% vs 20%**, stuck at **33%** against pure randomness |
@@ -60,7 +62,7 @@ Timings will differ on your machine, and that's part of the fun.
 - **Machine learning:** neural networks, language models, reinforcement learning, overfitting and dataset bias
 - **Simulation and modelling:** agent-based systems, Monte Carlo experiments, genetic algorithms
 - **Algorithms and complexity:** greedy vs. dynamic programming, sorting, brute-force search
-- **System design:** queueing theory, load balancing, tail latency (p99)
+- **System design:** queueing theory, load balancing, tail latency (p99), caching, database indexing
 - **Performance engineering:** Python vs. NumPy vs. C, compiler optimisation
 - **Security fundamentals:** hashing, password entropy, why passphrases win
 - **Communicating technical ideas:** every experiment is explained for a general audience in under a minute
