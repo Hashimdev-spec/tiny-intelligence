@@ -28,6 +28,10 @@ Each experiment is a short video in the **Dayo Tries** series. Every number show
 
 | # | Experiment | What it shows | Key result |
 |---|-----------|---------------|------------|
+| 19 | [**Why you get debited twice**](19-double-debit) | System design: retries, at-least-once delivery, idempotency keys | Salary day: **15%** double-debited; idempotency key: **0%** |
+| 18 | [**Why your bank shows your OLD balance after a transfer**](18-replication-lag) | System design: primary/replica databases, replication lag, read-your-writes | Salary day: **47%** saw an old balance; read-your-writes: **0%** |
+| 17 | [**Consistent hashing: adding servers without chaos**](17-consistent-hashing) | System design: hashing, sharding, virtual nodes | Adding 1 server moved **91%** of data… consistent hashing moved **9.6%** |
+| 16 | [**How a rate limiter stops a DDoS attack**](16-rate-limiter) | System design: token-bucket rate limiting, DDoS, botnets | Real users served **5% → 100%**… until a botnet of polite bots shows up |
 | 15 | [**Why databases need indexes**](15-database-indexes) | System design: database indexes, query plans, read/write trade-offs | One line of SQL: **161×** faster reads… **6.5×** slower writes |
 | 14 | [**I built a cache. My app got 240,000× faster… kind of**](14-caching) | System design: LRU caching, hit rates, Zipf traffic, stale data | Cache hit **240,000×** faster, whole app only **3.3×**, plus a cache that lied about ratings |
 | 13 | [**Why bank apps crash on salary day**](13-salary-day-servers) | System design: queueing theory, load balancing, tail latency | 99% busy = **60× slower**; smart load balancing = **5× faster** on the same servers |
@@ -62,7 +66,7 @@ Timings will differ on your machine, and that's part of the fun.
 - **Machine learning:** neural networks, language models, reinforcement learning, overfitting and dataset bias
 - **Simulation and modelling:** agent-based systems, Monte Carlo experiments, genetic algorithms
 - **Algorithms and complexity:** greedy vs. dynamic programming, sorting, brute-force search
-- **System design:** queueing theory, load balancing, tail latency (p99), caching, database indexing
+- **System design:** queueing theory, load balancing, tail latency (p99), caching, database indexing, rate limiting, consistent hashing, replication, idempotency
 - **Performance engineering:** Python vs. NumPy vs. C, compiler optimisation
 - **Security fundamentals:** hashing, password entropy, why passphrases win
 - **Communicating technical ideas:** every experiment is explained for a general audience in under a minute
