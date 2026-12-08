@@ -28,6 +28,19 @@ Each experiment is a short video in the **Dayo Tries** series. Every number show
 
 | # | Experiment | What it shows | Key result |
 |---|-----------|---------------|------------|
+| 33 | [**Vibe Check #13: I logged out, and my login still worked**](33-vibe-check-logout-token) | Security: session revocation, token expiry | copied token worked after logout, password change, **day 29**; fixed: rejected at once |
+| 32 | [**Vibe Check #12: One comment stole everyone's login**](32-vibe-check-stored-xss) | Security: stored XSS, output escaping, HttpOnly, CSP | **20 of 20** sessions stolen by one comment; fixed: **0** |
+| 31 | [**Vibe Check #11: I made myself admin by adding one word**](31-vibe-check-mass-assignment) | Security: mass assignment, field allowlists | **12 of 12** forbidden fields accepted; fixed: **0** |
+| 30 | [**Vibe Check #10: A stranger can run up your AI bill**](30-vibe-check-ai-bill) | Security: rate limiting, quotas, cost controls for AI features | open endpoint: **$1,638** from one bot; fixed: **$0.15** |
+| 29 | [**Vibe Check #9: Nobody paid, but my store shipped**](29-vibe-check-fake-payment) | Security: webhook signatures (HMAC), replay protection | **100 fake orders paid in <0.1 s**; fixed: **0 of 1,000** forged webhooks |
+| 28 | [**Vibe Check #8: I logged in as admin without the password**](28-vibe-check-sql-injection) | Security: SQL injection, parameterized queries | **7 of 8** bypasses + **1,000 users dumped in 8 ms**; fixed: **0** |
+| 27 | [**Vibe Check #7: I took over an account with the "Forgot password" button**](27-vibe-check-reset-code) | Security: brute force, password reset flows, attempt limits, secure randomness | 4-digit code: **5 of 5 accounts** taken in **~4 s**; fixed: **0 of 1,000** attacks |
+| 26 | [**Vibe Check #6: I bought a $999 phone for $1 on my own app**](26-vibe-check-price-tampering) | Security: never trust the client, server-side pricing, input validation | $1 and $0 phones accepted; bots took **all 50 phones in under a second**; fixed: **0 of 1,000** tampered carts got through |
+| 25 | [**Vibe Check #5: Your app stores passwords like this?!**](25-vibe-check-passwords) | Security: password hashing, salting, slow hashes vs. fast hashes | Fast hash: **61% cracked in ~1 ms**; slow + salted: **~180 million× slower** |
+| 24 | [**Vibe Check #4: It works for 1 user. What about 100 at once?**](24-vibe-check-load-test) | Performance: load testing, N+1 queries, pagination | Quick version: **100% failed** at 50 users; fixed: **129 ms** at 100 |
+| 23 | [**Vibe Check #3: AI deleted my database**](23-vibe-check-database-disaster) | Databases: destructive queries, staging copies, backups & restore | "Remove test accounts" deleted **215 real customers**; staging copy caught it first |
+| 22 | [**Vibe Check #2: Your secret key is in your website**](22-vibe-check-leaked-key) | Security: secrets management, backend proxies, rate limits | Key found in **14 ms**; **12,921** requests on your bill in 10 s |
+| 21 | [**Vibe Check #1: I hacked my own app by changing ONE number**](21-vibe-check-idor) | Security: broken access control (IDOR), secrets management, password hashing, authentication vs. authorization | **1,000 users** leaked in **0.72 s**; one-line fix blocked **999** |
 | 20 | [**Why your transfer says "Pending"**](20-message-queue) | System design: message queues, backpressure, spike handling | Salary-day rush: **48,000 failed** without a queue, **0 failed** with one |
 | 19 | [**Why you get debited twice**](19-double-debit) | System design: retries, at-least-once delivery, idempotency keys | Salary day: **15%** double-debited; idempotency key: **0%** |
 | 18 | [**Why your bank shows your OLD balance after a transfer**](18-replication-lag) | System design: primary/replica databases, replication lag, read-your-writes | Salary day: **47%** saw an old balance; read-your-writes: **0%** |
@@ -69,7 +82,7 @@ Timings will differ on your machine, and that's part of the fun.
 - **Algorithms and complexity:** greedy vs. dynamic programming, sorting, brute-force search
 - **System design:** queueing theory, load balancing, tail latency (p99), caching, database indexing, rate limiting, consistent hashing, replication, idempotency, message queues
 - **Performance engineering:** Python vs. NumPy vs. C, compiler optimisation
-- **Security fundamentals:** hashing, password entropy, why passphrases win
+- **Security fundamentals:** hashing, password entropy, why passphrases win, broken access control (IDOR), secrets management, password hashing, server-side validation (never trust the client), brute-force protection, SQL injection, webhook signatures, cost limits for AI features, mass assignment, XSS, session revocation
 - **Communicating technical ideas:** every experiment is explained for a general audience in under a minute
 
 ## 👋 About me
